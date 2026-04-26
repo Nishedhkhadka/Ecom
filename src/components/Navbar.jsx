@@ -2,6 +2,7 @@ import { useState } from "react";
 import CartDrawer from "./CartDrawer";
 import { CartContext } from "../context/cartContextInstance";
 import { useCart } from "../hooks/useCart";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -14,13 +15,16 @@ function Navbar() {
         </div>
 
         <div className="container flex justify-between items-center py-5">
-          <h1 className="text-2xl font-bold">NARZO</h1>
+          <Link to="/" className="text-3xl font-bold">
+            NARZO
+          </Link>
 
           <div className="hidden md:flex gap-8">
-            <a href="/">Home</a>
-            <a href="/products">Shop</a>
-            <a href="/products?category=men">Men</a>
-            <a href="/products?category=women">Women</a>
+            <Link to="/">Home</Link>
+            <Link to="/about-us">About Us</Link>
+            <Link to="/products">Shop</Link>
+            <Link to="/products?category=men">Men</Link>
+            <Link to="/products?category=women">Women</Link>
           </div>
 
           {/* CLICKABLE CART */}

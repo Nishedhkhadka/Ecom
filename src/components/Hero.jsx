@@ -1,5 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
+import { Link } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -18,7 +19,6 @@ function Hero() {
       desc: "Discover the latest fashion trends now",
       img: "/images/hero2.png",
     },
-    
   ];
 
   return (
@@ -48,15 +48,19 @@ function Hero() {
                   {slide.desc}
                 </p>
 
-                <button className="bg-red-500 text-white px-6 py-3 rounded">
-                  Shop Collections
-                </button>
+            
+                <Link to="/products">
+                  <button className="bg-red-500 text-white px-6 py-3 rounded">
+                    Shop Collections
+                  </button>
+                </Link>
               </div>
 
               {/* RIGHT IMAGE */}
               <img
                 src={slide.img}
                 className="w-[450px] mt-10 md:mt-0"
+                alt="hero"
               />
             </div>
           </SwiperSlide>

@@ -1,14 +1,20 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 function ProductList() {
-
   const [products, setProducts] = useState([]);
+  const [searchParams] = useSearchParams();
+  const category = searchParams.get("category");
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
+    const url = category
+      ? `https://dummyjson.com/products/category/${category}`
+      : "https://dummyjson.com/products";
+
+    fetch(url)
       .then((res) => res.json())
       .then((data) => setProducts(data.products));
-  }, []);
+  }, [category]);
 
   return (
     <div className="p-10">
@@ -19,7 +25,6 @@ function ProductList() {
           <a
             href={`/products/${product.id}`}
             key={product.id}
-            
             className="bg-white rounded-xl shadow hover:shadow-lg cursor-pointer p-4"
           >
             <img
