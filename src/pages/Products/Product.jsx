@@ -1,9 +1,8 @@
-import React from 'react'
+import React from "react";
+import ProductList from "../../components/ProductList";
 
 const Product = () => {
-  return (
-    <div>Product</div>
-  )
-}
+  return <ProductList showTitle={false} />;
+};
 
-export default Product
+export default Product;

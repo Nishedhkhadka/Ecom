@@ -1,29 +1,64 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 function Categories() {
-    const data = [
-      { title: "Women", img: "/images/cat1.jpg" },
-      { title: "Shoes Collection", img: "/images/shoes.jpg" },
-      { title: "Hoodies", img: "/images/cat3.jpg" },
+  const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const categoriesData = [
+      { slug: "men", name: "Men" },
+      { slug: "women", name: "Women" },
+      { slug: "fragrances", name: "Fragrances" },
     ];
-  
-    return (
-      <div className="container py-16 grid md:grid-cols-3 gap-8">
-        {data.map((item, i) => (
+
+    // Fetch a sample product from each category to get an image
+    Promise.all(
+      categoriesData.map((cat) => {
+        const apiCategory =
+          cat.slug === "men"
+            ? "mens-shirts"
+            : cat.slug === "women"
+              ? "womens-dresses"
+              : cat.slug;
+        return fetch(
+          `https://dummyjson.com/products/category/${apiCategory}?limit=1`,
+        )
+          .then((res) => res.json())
+          .then((productData) => ({
+            ...cat,
+            image:
+              productData.products[0]?.thumbnail ||
+              "https://placehold.net/400x300.png",
+          }));
+      }),
+    ).then(setCategories);
+  }, []);
+
+  return (
+    <div className="container py-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((cat) => (
           <div
-            key={i}
-            className="relative overflow-hidden rounded-xl group cursor-pointer"
+            key={cat.slug}
+            onClick={() => navigate(`/products?category=${cat.slug}`)}
+            className="relative overflow-hidden rounded-3xl group cursor-pointer bg-white shadow-lg hover:shadow-2xl transition-all"
           >
             <img
-              src={item.img}
-              className="w-full h-[350px] object-cover group-hover:scale-105 transition duration-300"
+              src={cat.image}
+              alt={cat.name}
+              className="w-full h-64 sm:h-72 lg:h-80 object-cover group-hover:scale-110 transition-transform duration-300"
             />
-  
-            {/* Label */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white px-6 py-2 font-semibold shadow-md">
-              {item.title}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-white">
+                {cat.name}
+              </h2>
             </div>
           </div>
         ))}
       </div>
-    );
-  }
-  export default Categories;
+    </div>
+  );
+}
+
+export default Categories;
