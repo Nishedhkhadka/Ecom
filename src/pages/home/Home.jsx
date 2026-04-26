@@ -35,11 +35,11 @@ const Home = () => {
     /> */}
 
       <main className="flex-grow">
-          <>
-            <Hero />
-            <Features />
-            <Categories />
-          </>
+        <>
+          <Hero />
+          <Features />
+          <Categories />
+        </>
 
         {/* {selectedProductId ? (
           <ProductDetail
@@ -49,13 +49,12 @@ const Home = () => {
           />
         ) : (
         )} */}
-          <ProductList />
+        <ProductList centerTitle={true} />
       </main>
 
       {/* <Footer /> */}
 
       {/* CART DRAWER */}
-     
     </div>
   );
 };

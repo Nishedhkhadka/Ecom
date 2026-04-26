@@ -16,7 +16,7 @@ function Footer() {
 
       {/* Links */}
       <div className="bg-gray-100">
-        <div className="container grid md:grid-cols-5 gap-8 py-12 text-sm">
+        <div className="container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 py-12 text-sm">
           <div>
             <h1 className="font-bold text-lg mb-3">Narzo</h1>
             <p className="text-gray-500">
@@ -93,7 +93,7 @@ function Footer() {
               Women
             </Link>
             <Link
-              to="/products?category=shoes"
+              to="/products?category=mens-shoes"
               className="block text-gray-700 hover:text-black hover:underline cursor-pointer"
             >
               Shoes
